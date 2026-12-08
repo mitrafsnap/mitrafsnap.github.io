@@ -8,18 +8,16 @@
 
 Source of **[mitrafsnap.github.io](https://mitrafsnap.github.io)**, the project page for:
 
-> **MitraFSnap. Build Less, Pull Less, Restart Never: Fast Container Image Distribution and
-> In-Place Updates**<br>
+> **Rethinking Container Images for Large Artifacts: Fast Updates on Demand and in Place**<br>
 > The paper is under review.
 
-MitraFSnap updates the data mounted in a running container without replacing the container. It
-consists of an OCI compatible builder, a registry and a containerd snapshotter. The builder
-packages each model or asset as an independently built and cached allotment with its chunk
-index. The registry turns the partition a client selects into a prefetch policy over the
-complete image. The snapshotter refreshes a running container, replacing only the changed layers
-and invalidating only the changed cached ranges. Across three language models of up to 59 GB
-and a video analytics bundle of four models, refresh lowers the update latency by 8.3 to 85.9×
-in the cloud and by 7.0 to 265.6× at the edge compared with container replacement.
+We keep large models in the container image and make the image updatable. An updatable image
+consists of slots, components that are built independently and carry a chunk index. MitraFSnap
+implements it in our builder, registry, and containerd snapshotter. A new worker starts with
+the slots it selects and fetches data when it reads it. A running container switches a mounted
+slot to its next version in place, without a restart. Across four language models of up to
+58 GiB and a bundle of four vision models, an in-place update makes a new model version
+readable 7 to 142× sooner than a replacement of the container.
 
 ## Links
 
@@ -36,8 +34,8 @@ in the cloud and by 7.0 to 265.6× at the edge compared with container replaceme
 ## Live demo
 
 The [demo](https://github.com/mitrafsnap/demo) runs one vision application with Docker,
-eStargz, 2DFS and MitraFSnap at the same time and updates it in four acts. Its dashboard shows
-the camera of each method and live charts of downtime, update latency, build time and
+eStargz, 2DFS, and MitraFSnap side by side and updates it in four acts. Its dashboard shows
+the camera of the four methods and live charts of downtime, update latency, build time and
 downloaded bytes. It runs with Docker on macOS or Linux.
 
 ```bash
@@ -79,6 +77,6 @@ python3 -m http.server 8000
 take a poster frame from the video. The numbers in the demo table come from
 `tools/summary.py` applied to the trace of the same run.
 
-**Figures.** The architecture, selective distribution and refresh figures are drawn as inline
+**Figures.** The architecture, on-demand update, and in-place update figures are drawn as inline
 SVG in `index.html` and take their colors from the theme variables in `assets/style.css`, so they
 follow the dark and light themes.
