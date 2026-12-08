@@ -164,6 +164,7 @@ td.best { font-weight: 700; color: var(--accent-text); }
 .key.mitrafsnap { background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2210%22%20height%3D%2210%22%3E%3Crect%20width%3D%2210%22%20height%3D%2210%22%20fill%3D%22%23cc3333%22/%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23111%22%20stroke-width%3D%221.1%22%3E%3Ccircle%20cx%3D%225%22%20cy%3D%225%22%20r%3D%221.9%22/%3E%3C/g%3E%3C/svg%3E"); }
 table.results td:last-child { white-space: nowrap; }
 
+.review-note { border: 1px solid var(--accent); border-left-width: 5px; border-radius: 6px; background: var(--sel-fill); padding: 12px 16px; margin: 0 0 18px; text-align: left; hyphens: manual; }
 .repos { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
 .repos li { display: flex; gap: 14px; flex-wrap: wrap; align-items: baseline; }
 .repos a, .repos .private { font-weight: 700; min-width: 190px; }
